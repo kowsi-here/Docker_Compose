@@ -7,6 +7,16 @@ services:
     networks:
       - movie_network
       - flight_network
+    env_file:
+      - ./kowsi.env
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+        reservations:
+          cpus: "0.25"
+          memory: 64M
 
   flight:
     container_name: flight-cont
@@ -18,6 +28,16 @@ services:
       - movie_network
     volumes:
       - flight:/opt/kowsi
+    env_file:
+      - ./kowsi.env
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+        reservations:
+          cpus: "0.25"
+          memory: 64M
 
   bus:
     container_name: bus-cont
@@ -28,6 +48,10 @@ services:
       - bus_network
     volumes: 
       - bus:/opt/kowsi
+    environment:
+      username: admin
+      password: admin@123 
+    restart: always
 
 networks:
   movie_network:
